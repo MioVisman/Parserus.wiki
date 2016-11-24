@@ -3,7 +3,7 @@
 ``` php
 Parserus addBBCode ( array $bb )
 ```
-This method adds one bb-code to the parcer. / Метод добавляет в парсер один bb-код.
+This method adds one bb-code to the parser. / Метод добавляет в парсер один bb-код.
 
 **$bb**<br>
 The array describing a bb-code. / Массив с описанием bb-кода.
@@ -173,7 +173,7 @@ $parser->setWhiteList(['b','i','u','s','color']);
 ``` php
 Parserus setBlackList ( mixed $list )
 ```
-This method sets the list of the forbidden bb-codes. / Метод устанавливает список запрещенных bb-кодов
+This method sets the list of the forbidden bb-codes. / Метод устанавливает список запрещенных bb-кодов.
 
 **$list**<br>
 Array of names of bb-codes or null. / Массив наименований bb-кодов или null.<br>
@@ -211,9 +211,57 @@ $parser->setAttr('baseUrl', 'http://exemle.com/');
 ``` php
 mixed attr ( string $name )
 ```
+Method for obtaining variable value. / Метод для получения значения переменной.
 
+**$name**<br>
+Variable name. / Имя переменной.
 ### Example
 ``` php
+$parser = new Parserus();
+
+echo $parser->addBBCode([
+    'tag' => 'after',
+    'type' => 'block',
+    'single' => true,
+    'attrs' => [
+        'Def' => [
+           'format' => '%^\d+$%',
+        ],
+    ],
+    'handler' => function($body, $attrs, $parser) {
+        $lang = $parser->attr('lang');
+        $arr = array();
+        $sec = $attrs['Def'] % 60;
+        $min = ($attrs['Def'] / 60) % 60;
+        $hours = ($attrs['Def'] / 3600) % 24;
+        $days = (int) ($attrs['Def'] / 86400);
+        if ($days > 0) {
+            $arr[] = $days . $lang['After time d'];
+        }
+        if ($hours > 0) {
+            $arr[] = $hours . $lang['After time H'];
+        }
+        if ($min > 0) {
+            $arr[] = (($min < 10) ? '0' . $min : $min) . $lang['After time i'];
+        }
+        if ($sec > 0) {
+            $arr[] = (($sec < 10) ? '0' . $sec : $sec) . $lang['After time s'];
+        }
+
+        $attr = $lang['After time'] . ' ' . implode(' ', $arr);
+
+        return '<span style="color: #808080"><em>' . $attr . ':</em></span><br>';
+     },
+])->setAttr('lang', [
+    'After time'   => 'Added later',
+    'After time s' => ' s',
+    'After time i' => ' min',
+    'After time H' => ' h',
+    'After time d' => ' d',
+])->parse('[after=10123]')
+  ->getHTML();
+
+#output: <span style="color: #808080"><em>Added later 2 h 48 min 43 s:</em></span><br>
 ```
 ***
 
@@ -222,10 +270,16 @@ mixed attr ( string $name )
 ``` php
 Parserus parse ( string $text [, array $opts = array() ] )
 ```
+This method builds a tree of tags from the text containing bb-codes. / Метод строит дерево тегов из текста содержащего bb-коды.
 
-### Example
-``` php
-```
+**$text**<br>
+Processed text. / Обрабатываемый текст.
+
+**$opts**<br>
+Array of options. / Массив опций.
+* 'root' => Name of a root bb-code. / Имя корневого bb-кода.
+* 'strict' => Flag (true/false) of strict check of bb-codes. / Флаг (true/false) строгой проверки bb-кодов.
+
 ***
 
 ## getHtml
@@ -233,10 +287,8 @@ Parserus parse ( string $text [, array $opts = array() ] )
 ``` php
 string getHtml ( )
 ```
+This method returns HTML constructed based on a tree of tags. / Метод возвращает HTML построенный на основании дерева тегов.
 
-### Example
-``` php
-```
 ***
 
 ## getCode
@@ -244,20 +296,167 @@ string getHtml ( )
 ``` php
 string getCode ( )
 ```
-
+This method returns the text with bb-codes constructed based on a tree of tags. / Метод возвращает текст с bb-кодами построенный на основании дерева тегов.
 ### Example
 ``` php
+$parser = new Parserus();
+
+echo $parser->setBBCodes([
+    ['tag' => 'table',
+     'type' => 'table',
+     'tags only' => true,
+     'self nesting' => true,
+     'attrs' => [
+         'no attr' => true,
+         'style' => true,
+         'align' => true,
+         'background' => true,
+         'bgcolor' => true,
+         'border' => true,
+         'bordercolor' => true,
+         'cellpadding' => true,
+         'cellspacing' => true,
+         'frame' => true,
+         'rules' => true,
+     ],
+     'handler' => function($body, $attrs) {
+         $attr = '';
+         foreach ($attrs as $key => $val) {
+             $attr .= ' ' . $key . '="' . $val . '"';
+         }
+         return '</p><table' . $attr . '>' . $body . '</table><p>';
+     },
+    ],
+    ['tag' => 'tr',
+     'type' => 'tr',
+     'parents' => ['table', 't'],
+     'tags only' => true,
+     'self nesting' => true,
+     'attrs' => [
+         'no attr' => true,
+         'style' => true,
+     ],
+     'handler' => function($body, $attrs) {
+         $attr = '';
+         foreach ($attrs as $key => $val) {
+             $attr .= ' ' . $key . '="' . $val . '"';
+         }
+         return '<tr' . $attr . '>' . $body . '</tr>';
+     },
+    ],
+    ['tag' => 'th',
+     'type' => 'block',
+     'parents' => ['tr'],
+     'self nesting' => true,
+     'attrs' => [
+         'no attr' => true,
+         'style' => true,
+         'colspan' => true,
+         'rowspan' => true,
+     ],
+     'handler' => function($body, $attrs) {
+         $attr = '';
+         foreach ($attrs as $key => $val) {
+             $attr .= ' ' . $key . '="' . $val . '"';
+         }
+         return '<th' . $attr . '>' . $body . '</th>';
+     },
+    ],
+    ['tag' => 'td',
+     'type' => 'block',
+     'parents' => ['tr'],
+     'self nesting' => true,
+     'attrs' => [
+         'no attr' => true,
+         'style' => true,
+         'colspan' => true,
+         'rowspan' => true,
+     ],
+     'handler' => function($body, $attrs) {
+         $attr = '';
+         foreach ($attrs as $key => $val) {
+             $attr .= ' ' . $key . '="' . $val . '"';
+         }
+         return '<td' . $attr . '>' . $body . '</td>';
+     },
+    ],
+])->parse('
+[table align=right border=1 bordercolor=#ccc      cellpadding=5 cellspacing=0 style="border-collapse:collapse; width:500px"]
+		[tr]
+			[th style="width:50%"]Position[/th]
+			[th style=width:50%]Astronaut[/th]
+		[/tr]
+		[tr]
+			[td]Commander[/td]
+			[td]Neil A. Armstrong[/td]
+		[/tr]
+		[tr]
+			[td]Command Module Pilot[/td]
+			[td]Michael Collins[/td]
+		[/tr]
+		[tr]
+			[td]Lunar Module Pilot[/td]
+			[td]Edwin "Buzz" E. Aldrin, Jr.[/td]
+		[/tr]
+[/table]
+')->getCode();
+
+#output:
+#[table align="right" border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" style="border-collapse:collapse; width:500px"]
+#		[tr]
+#			[th style=width:50%]Position[/th]
+#			[th style=width:50%]Astronaut[/th]
+#		[/tr]
+#		[tr]
+#			[td]Commander[/td]
+#			[td]Neil A. Armstrong[/td]
+#		[/tr]
+#		[tr]
+#			[td]Command Module Pilot[/td]
+#			[td]Michael Collins[/td]
+#		[/tr]
+#		[tr]
+#			[td]Lunar Module Pilot[/td]
+#			[td]Edwin "Buzz" E. Aldrin, Jr.[/td]
+#		[/tr]
+#[/table]
+#
 ```
 ***
 
 ## detectUrls
 
 ``` php
-void detectUrls ( )
+Parserus detectUrls ( )
 ```
+This method looks for references in text nodes and creates on their place nodes with the url bb-codes. / Метод ищет в текстовых узлах ссылки и создает на их месте узлы с bb-кодами url.
 
+For reduction of loading to use when saving, but not in case of an output / Для уменьшения нагрузки использовать при сохранении, а не при выводе.
 ### Example
 ``` php
+$parser = new Parserus();
+
+echo $parser->setBBCodes([
+    ['tag' => 'url',
+     'type' => 'url',
+     'parents' => ['inline', 'block'],
+     'attrs' => [
+         'Def' => [
+             'format' => '%^[^\x00-\x1f]+$%',
+         ],
+         'no attr' => [
+             'body format' => '%^[^\x00-\x1f]+$%D',
+         ],
+     ],
+     'handler' => function($body, $attrs, $parser) {
+#...
+     },
+    ],
+])->parse('Hello www.exemple.com World!')
+  ->detectUrls()
+  ->getCode();
+
+#output: Hello [url]www.exemple.com[/url] World!
 ```
 ***
 
@@ -266,9 +465,74 @@ void detectUrls ( )
 ``` php
 bool stripEmptyTags ( [ string $mask = '' [, bool $flag = false ]] )
 ```
+This method deletes empty tags from a tree of tags. / Метод удаляет пустые теги из дерева.
 
+**$mask**<br>
+Mask of characters which aren't considered in case of determination of emptiness of text nodes. / Маска символов, которые не учитываются при определении пустоты текстовых узлов.
+
+**$flag**<br>
+If true, then in case of an empty tree it isn't cleared, and will remain without changes, but the error which will be displayed in getErrors() will be left. / Если true, то при пустом дереве оно не будет очищено, а останется без изменений, но будет оставлена ошибка, которая отобразится в getErrors().
+
+For reduction of loading to use when saving, but not in case of an output / Для уменьшения нагрузки использовать при сохранении, а не при выводе.
 ### Example
 ``` php
+$parser = new Parserus();
+
+$parser->addBBCode([
+    'tag' => 'b',
+    'handler' => function($body) {
+        return '<b>' . $body . '</b>';
+    }
+])->addBBcode([
+    'tag' => 'i',
+    'handler' => function($body) {
+        return '<i>' . $body . '</i>';
+    },
+]);
+
+# №1
+
+var_dump($parser->parse("[i][b] [/b][/i]")->stripEmptyTags());
+
+#output: boolean false
+
+echo $parser->getCode();
+
+#output: [i][b] [/b][/i]
+
+echo "\n\n";
+
+# №2
+
+var_dump($parser->parse("[i][b] [/b][/i]")->stripEmptyTags(" \n", true));
+
+#output: boolean true
+
+echo $parser->getCode();
+
+#output: [i][b] [/b][/i]
+
+var_dump($parser->getErrors());
+
+#output: array (size=1)
+#  0 => string 'Все теги пустые' (length=28)
+
+echo "\n\n";
+
+# №3
+
+var_dump($parser->parse("[i][b] [/b][/i]")->stripEmptyTags(" \n"));
+
+#output: boolean true
+
+echo $parser->getCode();
+
+#output:
+
+var_dump($parser->getErrors());
+
+#output: array (size=1)
+#  empty
 ```
 ***
 
@@ -277,9 +541,49 @@ bool stripEmptyTags ( [ string $mask = '' [, bool $flag = false ]] )
 ``` php
 array getErrors ( [ array $lang = array() ] )
 ```
+This method returns an array of errors. / Метод возвращает массив ошибок.
 
+**$lang**<br>
+Array of the description of errors. / Массив с описанием ошибок.
 ### Example
 ``` php
+$parser = new Parserus();
+
+$parser->addBBCode([
+    'tag' => 'b',
+    'handler' => function($body) {
+        return '<b>' . $body . '</b>';
+    }
+])->addBBcode([
+    'tag' => 'i',
+    'handler' => function($body) {
+        return '<i>' . $body . '</i>';
+    },
+]);
+
+$parser->parse("[i][b] [/b][/i]")->stripEmptyTags(" \n", true);
+
+$err = [
+    1 => '[%1$s] is in the black list',
+    2 => '[%1$s] is absent in the white list',
+    3 => '[%1$s] can\'t be opened in the [%2$s]',
+    4 => '[/%1$s] was found without a matching [%1$s]',
+    5 => '[/%1$s] is found for single [%1$s]',
+    6 => 'There are no attributes in [%1$s]',
+    7 => 'Primary attribute is forbidden in [%1$s=...]',
+    8 => 'Secondary attributes are forbidden in [%1$s ...]',
+    9 => 'The attribute \'%2$s\' doesn\'t correspond to a template in the [%1$s]',
+    10 => '[%1$s ...] contains unknown secondary attribute \'%2$s\'',
+    11 => 'The body of [%1$s] doesn\'t correspond to a template',
+    12 => '[%1$s] was opened within itself, this is not allowed',
+    13 => 'In the [%1$s] is absent mandatory attribute \'%2$s\'',
+    14 => 'All tags are empty'
+];
+
+var_dump($parser->getErrors($err));
+
+#output: array (size=1)
+#  0 => string 'All tags are empty' (length=18)
 ```
 ***
 

@@ -1,3 +1,5 @@
+## addBBCode
+
 ``` php
 Parserus addBBCode ( array $bb )
 ```
@@ -29,6 +31,9 @@ $parser->addBBCode([
 ]);
 ```
 ***
+
+## setBBCodes
+
 ``` php
 Parserus setBBCodes ( array $bbcodes )
 ```
@@ -56,6 +61,9 @@ $parser->setBBCodes([
 ]);
 ```
 ***
+
+## setSmilies
+
 ``` php
 Parserus setSmilies ( array $smilies )
 ```
@@ -74,6 +82,9 @@ $parser->setSmilies([
 ]);
 ```
 ***
+
+## setSmTpl
+
 ``` php
 Parserus setSmTpl ( string $tpl [, string $tag = 'img' [, array $bl = array('url') ]] )
 ```
@@ -97,6 +108,9 @@ $parser->setSmilies([
 ])->setSmTpl('<img src="{url}" alt="{alt}">');
 ```
 ***
+
+## detectSmilies
+
 ``` php
 Parserus detectSmilies ( )
 ```
@@ -135,30 +149,65 @@ echo $parser->setSmilies([
 #output: <img src="http://example.com/smilies/smile.png" alt=":)"><br><img src="http://example.com/smilies/wink.png" alt=";)">
 ```
 ***
+
+## setWhiteList
+
 ``` php
 Parserus setWhiteList ( mixed $list )
 ```
+This method sets the list of the allowed bb-codes. / Метод устанавливает список разрешенных bb-кодов.
 
+**$list**<br>
+Array of names of bb-codes or null. / Массив наименований bb-кодов или null.<br>
+The value type different from an array switches off filtering. / Тип значения отличающийся от массива выключает фильтрацию.  
 ### Example
 ``` php
+$parser = new Parserus();
+
+$parser->setWhiteList(['b','i','u','s','color']);
 ```
 ***
+
+## setBlackList
+
 ``` php
 Parserus setBlackList ( mixed $list )
 ```
+This method sets the list of the forbidden bb-codes. / Метод устанавливает список запрещенных bb-кодов
 
+**$list**<br>
+Array of names of bb-codes or null. / Массив наименований bb-кодов или null.<br>
+Only not the empty array switches on filtering. / Только не пустой массив включает фильтрацию.  
 ### Example
 ``` php
+$parser = new Parserus();
+
+$parser->setBlackList(['url','img','email','list','*']);
 ```
 ***
+
+## setAttr
+
 ``` php
 Parserus setAttr ( string $name, mixed $val )
 ```
+This method sets variable value for possible use in bb-codes. / Метод задает значение переменной для возможного использования в bb-кодах.
 
+**$name**<br>
+Variable name. / Имя переменной.
+
+**$val**<br>
+Variable value. / Значение переменной.
 ### Example
 ``` php
+$parser = new Parserus();
+
+$parser->setAttr('baseUrl', 'http://exemle.com/');
 ```
 ***
+
+## attr
+
 ``` php
 mixed attr ( string $name )
 ```
@@ -167,6 +216,9 @@ mixed attr ( string $name )
 ``` php
 ```
 ***
+
+## parse
+
 ``` php
 Parserus parse ( string $text [, array $opts = array() ] )
 ```
@@ -175,11 +227,20 @@ Parserus parse ( string $text [, array $opts = array() ] )
 ``` php
 ```
 ***
+
+## getHtml
+
 ``` php
 string getHtml ( )
 ```
 
+### Example
+``` php
+```
 ***
+
+## getCode
+
 ``` php
 string getCode ( )
 ```
@@ -188,6 +249,9 @@ string getCode ( )
 ``` php
 ```
 ***
+
+## detectUrls
+
 ``` php
 void detectUrls ( )
 ```
@@ -196,6 +260,9 @@ void detectUrls ( )
 ``` php
 ```
 ***
+
+## stripEmptyTags
+
 ``` php
 bool stripEmptyTags ( [ string $mask = '' [, bool $flag = false ]] )
 ```
@@ -204,6 +271,9 @@ bool stripEmptyTags ( [ string $mask = '' [, bool $flag = false ]] )
 ``` php
 ```
 ***
+
+## getErrors
+
 ``` php
 array getErrors ( [ array $lang = array() ] )
 ```
@@ -212,10 +282,18 @@ array getErrors ( [ array $lang = array() ] )
 ``` php
 ```
 ***
+
+## e
+
 ``` php
 string e ( string $text )
 ```
-
+This method will transform special characters to HTML entities. / Метод преобразует специальные символы в HTML-сущности.
 ### Example
 ``` php
+$parser = new Parserus();
+
+echo $parser->e("<'abcde'>");
+
+#output: &lt;&apos;abcde&apos;&gt;
 ```

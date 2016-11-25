@@ -1,5 +1,7 @@
 Each bb-code is declared by means of an array. / Каждый bb-код объявляется с помощью массива.
 
+It is a lot of examples: / Много примеров: [bbcodes_test.php](https://github.com/MioVisman/Parserus/blob/master/examples/bbcodes_test.php)
+
 ## Structure
 * 'tag' => `string`, `required`<br>BB-code name. / Имя bb-кода.<br>Name format: `^[a-z\*][a-z\d-]{0,10}$`<br><br>
 * 'type' => `string`<br>BB-code type. / Тип bb-кода.<br>`inline` by default. / По умолчанию `inline`.<br><br>

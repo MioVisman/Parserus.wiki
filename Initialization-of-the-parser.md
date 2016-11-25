@@ -1,3 +1,5 @@
+## __construct
+
 ``` php
 $parser = new Parserus( [ int $flag = ENT_HTML5 ] );
 ```

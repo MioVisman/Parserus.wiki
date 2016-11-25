@@ -202,7 +202,7 @@ Variable value. / Значение переменной.
 ``` php
 $parser = new Parserus();
 
-$parser->setAttr('baseUrl', 'http://exemle.com/');
+$parser->setAttr('baseUrl', 'http://example.com/');
 ```
 ***
 

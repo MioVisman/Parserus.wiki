@@ -1,4 +1,4 @@
-Welcome to the Parserus wiki!
+## Welcome to the Parserus wiki!
 
 ### Example №1: HTML
 

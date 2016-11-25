@@ -431,7 +431,8 @@ Parserus detectUrls ( )
 ```
 This method looks for references in text nodes and creates on their place nodes with the url bb-codes. / Метод ищет в текстовых узлах ссылки и создает на их месте узлы с bb-кодами url.
 
-For reduction of loading to use when saving, but not in case of an output / Для уменьшения нагрузки использовать при сохранении, а не при выводе.
+_For reduction of loading to use when saving, but not in case of an output / Для уменьшения нагрузки использовать при сохранении, а не при выводе._
+
 ### Example
 ``` php
 $parser = new Parserus();
@@ -473,7 +474,8 @@ Mask of characters which aren't considered in case of determination of emptiness
 **$flag**<br>
 If true, then in case of an empty tree it isn't cleared, and will remain without changes, but the error which will be displayed in getErrors() will be left. / Если true, то при пустом дереве оно не будет очищено, а останется без изменений, но будет оставлена ошибка, которая отобразится в getErrors().
 
-For reduction of loading to use when saving, but not in case of an output / Для уменьшения нагрузки использовать при сохранении, а не при выводе.
+_For reduction of loading to use when saving, but not in case of an output / Для уменьшения нагрузки использовать при сохранении, а не при выводе._
+
 ### Example
 ``` php
 $parser = new Parserus();

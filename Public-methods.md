@@ -153,7 +153,7 @@ echo $parser->setSmilies([
 ## setWhiteList
 
 ``` php
-Parserus setWhiteList ( mixed $list )
+Parserus setWhiteList ( [ mixed $list = null ] )
 ```
 This method sets the list of the allowed bb-codes. / Метод устанавливает список разрешенных bb-кодов.
 
@@ -171,7 +171,7 @@ $parser->setWhiteList(['b','i','u','s','color']);
 ## setBlackList
 
 ``` php
-Parserus setBlackList ( mixed $list )
+Parserus setBlackList ( [ mixed $list = null ] )
 ```
 This method sets the list of the forbidden bb-codes. / Метод устанавливает список запрещенных bb-кодов.
 
@@ -453,11 +453,11 @@ echo $parser->setBBCodes([
 #...
      },
     ],
-])->parse('Hello www.exemple.com World!')
+])->parse('Hello www.example.com World!')
   ->detectUrls()
   ->getCode();
 
-#output: Hello [url]www.exemple.com[/url] World!
+#output: Hello [url]www.example.com[/url] World!
 ```
 ***
 

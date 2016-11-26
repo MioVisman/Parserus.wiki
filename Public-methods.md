@@ -533,7 +533,7 @@ echo $parser->getCode();
 
 var_dump($parser->getErrors());
 
-#output: array (size=1)
+#output: array (size=0)
 #  empty
 ```
 ***

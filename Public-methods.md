@@ -541,12 +541,16 @@ var_dump($parser->getErrors());
 ## getErrors
 
 ``` php
-array getErrors ( [ array $lang = array() ] )
+array getErrors ( [ array $lang = array() , [ array $errors = array() ]] )
 ```
 This method returns an array of errors. / Метод возвращает массив ошибок.
 
 **$lang**<br>
 Array of the description of errors. / Массив с описанием ошибок.
+
+**$errors**<br>
+Array which is added by errors. / Массив, который дополняется ошибками.
+
 ### Example
 ``` php
 $parser = new Parserus();

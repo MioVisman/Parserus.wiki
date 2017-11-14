@@ -279,7 +279,7 @@ Processed text. / Обрабатываемый текст.
 Array of options. / Массив опций.
 * 'root' => Name of a root bb-code. / Имя корневого bb-кода.
 * 'strict' => Flag (true/false) of strict check of bb-codes. / Флаг (true/false) строгой проверки bb-кодов.
-* 'depth' => Maximum depth of the tags tree with strict error search mode. / Максимальная глубина дерева тегов при строгом режиме поиска ошибок.
+* 'depth' => (**v 0.9.2+**) Maximum depth of the tags tree with strict error search mode. / Максимальная глубина дерева тегов при строгом режиме поиска ошибок.
 
 ***
 

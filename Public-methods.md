@@ -279,6 +279,7 @@ Processed text. / Обрабатываемый текст.
 Array of options. / Массив опций.
 * 'root' => Name of a root bb-code. / Имя корневого bb-кода.
 * 'strict' => Flag (true/false) of strict check of bb-codes. / Флаг (true/false) строгой проверки bb-кодов.
+* 'depth' => Maximum depth of the tags tree with strict error search mode. / Максимальная глубина дерева тегов при строгом режиме поиска ошибок.
 
 ***
 
@@ -305,7 +306,7 @@ echo $parser->setBBCodes([
     ['tag' => 'table',
      'type' => 'table',
      'tags only' => true,
-     'self nesting' => true,
+     'self nesting' => 3,
      'attrs' => [
          'no attr' => true,
          'style' => true,
@@ -331,7 +332,7 @@ echo $parser->setBBCodes([
      'type' => 'tr',
      'parents' => ['table', 't'],
      'tags only' => true,
-     'self nesting' => true,
+     'self nesting' => 3,
      'attrs' => [
          'no attr' => true,
          'style' => true,
@@ -347,7 +348,7 @@ echo $parser->setBBCodes([
     ['tag' => 'th',
      'type' => 'block',
      'parents' => ['tr'],
-     'self nesting' => true,
+     'self nesting' => 3,
      'attrs' => [
          'no attr' => true,
          'style' => true,
@@ -365,7 +366,7 @@ echo $parser->setBBCodes([
     ['tag' => 'td',
      'type' => 'block',
      'parents' => ['tr'],
-     'self nesting' => true,
+     'self nesting' => 3,
      'attrs' => [
          'no attr' => true,
          'style' => true,

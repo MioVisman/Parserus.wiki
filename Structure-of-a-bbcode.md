@@ -12,7 +12,7 @@ It is a lot of examples: / Много примеров: [bbcodes_test.php](https
 * 'tags only' => `true`<br>This bb-code contains only other bb-codes. / Этот bb-код содержит только другие bb-коды.<br>`null` by default. / По умолчанию `null`.<br><br>
 * 'pre' => `true`<br>Characters the new line, tabulation and spaces standing nearby won't be replaced. / Символы перевод строки, табуляция и пробелы стоящие рядом не будут заменены.<br>`null` by default. / По умолчанию `null`.<br><br>
 * 'single' => `true`<br>Single tag. / Одиночный тег.<br>`null` by default. / По умолчанию `null`.<br><br>
-* 'self nesting' => `bool`<br>May it be nested a bb-code in same. / Может ли это bb-код быть вложен в такой же.<br>`false` by default. / По умолчанию `false`.<br><br>
+* 'self nesting' => `bool` (**v 0.9.2+** `false` or `positive int`)<br>May it be nested a bb-code in same. **And how many times.** / Может ли это bb-код быть вложен в такой же. **И сколько раз.**<br>`false` by default. / По умолчанию `false`.<br><br>
 * 'auto' => `bool`<br>Autoclosing of this tag with other bb-code. / Автозакрытие тега другим bb-кодом.<br>`true` by default for `inline` bb-codes, `false` by default for other bb-codes. / По умолчанию `true` для bb-кода с типом `inline` и `false` для других типов.<br><br>
 * 'attrs' => `null`|`array`<br>Listing of attributes. / Перечисление атрибутов.<br>`null` by default. / По умолчанию `null`.<br><br>
   * 'no attr' => `true`|`array`<br>The description for this bb-code without attributes. / Описание для bb-кода без атрибутов.<br>The array contains rules for this bb-code body. / Массив содержит правила для  тела bb-кода.<br><br>

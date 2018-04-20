@@ -7,6 +7,7 @@ It is a lot of examples: / Много примеров: [bbcodes_test.php](https
 * 'type' => `string`<br>BB-code type. / Тип bb-кода.<br>`inline` by default. / По умолчанию `inline`.<br><br>
 * 'parents' => `array`<br>Types of a parent bb-code. / Типы родительского bb-кода.<br>`['inline', 'block']` by default for `inline` bb-codes, `['block']` by default for other bb-codes. / По умолчанию `['inline', 'block']` для bb-кода с типом `inline` и `['block']` для других типов.<br><br>
 * 'handler' => `null`|`Closure`<br>The processor for HTML output. / Обработчик для вывода HTML.<br>`null` by default. / По умолчанию `null`.<br><br>
+* 'text handler' => `null`|`Closure` (**v 0.9.3+**)<br>The processor for TEXT output. / Обработчик для вывода текста без bb-кодов.<br>`null` by default. / По умолчанию `null`.<br><br>
 * 'recursive' => `true`<br>It is the recursive bb-code. Before the end of recursion doesn't react to other bb-codes. / Это рекурсивный bb-код. До окончания рекурсии не реагирует на другие bb-коды.<br>`null` by default. / По умолчанию `null`.<br><br>
 * 'text only' => `true`<br>This bb-code contains only the text. / Этот bb-код содержит только текст.<br>`null` by default. / По умолчанию `null`.<br><br>
 * 'tags only' => `true`<br>This bb-code contains only other bb-codes. / Этот bb-код содержит только другие bb-коды.<br>`null` by default. / По умолчанию `null`.<br><br>

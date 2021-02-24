@@ -690,7 +690,7 @@ var_dump($parser->getErrors());
 ## getErrors
 
 ``` php
-array getErrors ( [ array $lang = array() , [ array $errors = array() ]] )
+array getErrors ( [ array $lang = array() , [ array $errors = array() , [ bool $retTpl = false ]]] )
 ```
 This method returns an array of errors. / Метод возвращает массив ошибок.
 
@@ -699,6 +699,9 @@ Array of the description of errors. / Массив с описанием оши�
 
 **$errors**<br>
 Array which is added by errors. / Массив, который дополняется ошибками.
+
+**$retTpl** (**v 1.1.0+**)<br>
+Flag to return the result as an array with a template in the first element for each error.  / Флаг возрата результата в виде массива с шаблоном в первом элементе для каждой ошибки.
 
 ### Example
 ``` php

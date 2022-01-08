@@ -761,3 +761,13 @@ echo $parser->e("<'abcde'>");
 
 #output: &lt;&apos;abcde&apos;&gt;
 ```
+***
+
+## de
+
+``` php
+string de ( string $text )
+```
+(**v 1.2.0+**)
+
+This method will transform special HTML entities back to characters. / Метод преобразует специальные HTML-сущности обратно в соответствующие символы.

@@ -771,3 +771,14 @@ string de ( string $text )
 (**v 1.2.0+**)
 
 This method will transform special HTML entities back to characters. / Метод преобразует специальные HTML-сущности обратно в соответствующие символы.
+***
+
+## getIds
+``` php
+array getIds ( string ...$tags )
+```
+(**v 1.4.0+**)
+
+This method returns an array of the form "id => tag name" built on the basis of a tree of tags. / Метод возвращает массив вида "id => имя тега" построенный на основе дерева тегов.
+
+If $tags is not empty, then only those tags are returned. / Если указаны $tags, то возвращаются только они.
